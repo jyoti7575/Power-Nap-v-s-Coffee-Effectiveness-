@@ -1,0 +1,79 @@
+1. Dataset: https://www.kaggle.com/datasets/prince7489/power-nap-vs-coffee-effectiveness-dataset/data
+
+2. Audit Summary:
+a. Balanced Experimental Structure:
+Dataset contains 500 participants with two intervention groups (Power Nap vs Coffee), enabling controlled comparative analysis.
+b. Pre–Post Measurement Design
+Includes alertness scores before and after intervention, allowing direct calculation of causal impact (Δ Alertness).
+c. Multi-Dimensional Performance Metrics
+Captures productivity, mood, sleep baseline, and side effects — enabling risk-adjusted and behavioral effectiveness modeling.
+d. Demographic & Behavioral Segmentation Ready
+Includes age, occupation, sleep duration, and intervention duration fields, supporting advanced segmentation and conditional analytics.
+
+3. DAX Formulas:
+a. Alertness Gain = 
+VAR SelectedType =
+    SELECTEDVALUE(power_nap_vs_coffee_effectiveness_dataset[intervention_type], "All")
+RETURN
+SWITCH(
+    SelectedType,
+    "Power Nap",
+        CALCULATE(
+            AVERAGEX(
+                power_nap_vs_coffee_effectiveness_dataset,
+                power_nap_vs_coffee_effectiveness_dataset[alertness_score_after] -
+                power_nap_vs_coffee_effectiveness_dataset[alertness_score_before]
+            ),
+            power_nap_vs_coffee_effectiveness_dataset[intervention_type] = "Power Nap"
+        ),
+    "Coffee",
+        CALCULATE(
+            AVERAGEX(
+                power_nap_vs_coffee_effectiveness_dataset,
+                power_nap_vs_coffee_effectiveness_dataset[alertness_score_after] -
+                power_nap_vs_coffee_effectiveness_dataset[alertness_score_before]
+            ),
+            power_nap_vs_coffee_effectiveness_dataset[intervention_type] = "Coffee"
+        ),
+    AVERAGEX(
+        power_nap_vs_coffee_effectiveness_dataset,
+        power_nap_vs_coffee_effectiveness_dataset[alertness_score_after] -
+        power_nap_vs_coffee_effectiveness_dataset[alertness_score_before]
+    )
+)
+
+b. Age Group = 
+SWITCH(
+    TRUE(),
+    'power_nap_vs_coffee_effectiveness_dataset'[age] <= 22, "18–22",
+    'power_nap_vs_coffee_effectiveness_dataset'[age] <= 27, "23–27",
+    'power_nap_vs_coffee_effectiveness_dataset'[age] <= 34, "28–34",
+    "35–44"
+)
+
+c. Selected Intervention = 
+SELECTEDVALUE('power_nap_vs_coffee_effectiveness_dataset'[intervention_type], "All")
+
+4. KPI:
+a. Total ID
+b. Alertness Gain
+c. AVG Productivity Rating
+d. AVG Mood Rating
+e. AVG Sleep Hours
+
+5. Charts:
+a. Participant Age Distribution - Histogram
+b. Distribution of alterness by intervention type - Box & Whisker Type
+c. Productivity v/s Mood Trade Off - Scatter Plot
+d. Effectiveness v/s Prior Sleep Hours - Line Chart
+e. Side Effect Profile Comparison - Column Chart
+
+6. Slicers:
+a. Type
+b. Occupation
+c. Side Effects
+
+7. Links:
+a. PowerBI: https://app.powerbi.com/groups/me/reports/5302ab00-f340-4bb2-a166-851e30b1e99a/efb3237d722aa130416e?experience=power-bi
+b. Github: https://github.com/jyoti7575/Power-Nap-v-s-Coffee-Effectiveness-
+c. Linkedin: https://www.linkedin.com/posts/jyotigupta-da_powerbi-dataanalytics-dashboarddesign-activity-7428000921856413696-waKc?utm_source=share&utm_medium=member_desktop&rcm=ACoAAExVrF0Bonclg9qL8pLUeG0Z3wvbFD0SGLo
