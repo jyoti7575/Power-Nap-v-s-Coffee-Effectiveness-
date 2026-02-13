@@ -125,4 +125,6 @@ Power naps tend to provide more stable cognitive improvement with fewer negative
 
 ## Author
 
-Data Analytics Project — Cognitive Performance Analysis
+a. PowerBI: https://app.powerbi.com/groups/me/reports/5302ab00-f340-4bb2-a166-851e30b1e99a/efb3237d722aa130416e?experience=power-bi
+b. Github: https://github.com/jyoti7575/Power-Nap-v-s-Coffee-Effectiveness-
+c. Linkedin: https://www.linkedin.com/posts/jyotigupta-da_powerbi-dataanalytics-dashboarddesign-activity-7428000921856413696-waKc?utm_source=share&utm_medium=member_desktop&rcm=ACoAAExVrF0Bonclg9qL8pLUeG0Z3wvbFD0SGLo
